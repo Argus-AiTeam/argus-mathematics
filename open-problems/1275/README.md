@@ -14,6 +14,16 @@ A recurring approach to the Hilbert--P\'olya conjecture restricts the self-adjoi
 
 - General Hilbert-Polya spectral realizations and the Riemann Hypothesis
 
+## Reproduce
+
+From the repository root, after `python -m pip install -r requirements.txt`:
+
+```bash
+python open-problems/1275/check_finite_shift_certificate.py
+```
+
+It replays the exact algebra in about a second. Success is exit code 0 and `"status": "pass"`. The analytic part of the argument is in `finite_shift_obstruction.md` and is not checked by the script.
+
 ## Files
 
 | File | Purpose |
@@ -22,4 +32,5 @@ A recurring approach to the Hilbert--P\'olya conjecture restricts the self-adjoi
 | `ARGUS_RESULT_1275_TECHNICAL_REPORT.tex` | LaTeX source for the technical report |
 | `finite_shift_obstruction.md` | Mathematical proof / verification artifact |
 | `check_finite_shift_certificate.py` | Mathematical proof / verification artifact |
+| `finite_shift_box_payload.json`, `finite_shift_box_output.json`, `finite_shift_box_process.json` | Recorded input, output and exit status of the interval computation |
 | `verification-summary.json` | Structured verification summary |
