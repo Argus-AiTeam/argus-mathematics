@@ -10,12 +10,25 @@ import time
 
 
 HERE = Path(__file__).resolve().parent
-ROOT = next(p for p in HERE.parents if (p / "scripts/verify_rainbow_certificate.py").is_file())
-PYTHON = "/home/argustest/zimo/argus-latest/.venv/bin/python"
-sys.path.insert(0, str(ROOT / "scripts"))
+ROOT = HERE
+sys.path.insert(0, str(HERE))
 
-from campaign_status import publish
-from reduce_copies import write_json
+from materialize import materialize
+from replay_support import publish, write_json
+
+
+def build_certificate():
+    """Rebuild the 3.2 GB certificate, which is too large to publish, and compare its record."""
+    certificate = HERE / "replay-certificate.json"
+    rebuilt = materialize(HERE / "copies-6000.json", certificate)
+    published = json.loads((HERE / "full-certificate.construction.json").read_text())
+    for key in (
+        "C", "k", "weights", "offsets", "deficits_by_type", "minimum_deficit",
+        "size", "written", "certificate_bytes",
+    ):
+        if rebuilt[key] != published[key]:
+            raise ValueError(f"The rebuilt certificate disagrees with the published record: {key}")
+    return certificate
 
 
 def replay(certificate, report=None):
@@ -23,7 +36,7 @@ def replay(certificate, report=None):
     if not certificate.is_relative_to(HERE):
         raise ValueError("Replay the full certificate from the owned admission directory")
     command = [
-        PYTHON, "scripts/verify_rainbow_certificate.py",
+        sys.executable, "verify_rainbow_certificate.py",
         str(certificate.relative_to(ROOT)), "--require-counterexample",
     ]
     record_path = report.resolve() if report else certificate.with_suffix(".verification.json")
@@ -56,9 +69,12 @@ def replay(certificate, report=None):
                 try:
                     status_text = process_status.read_text()
                 except FileNotFoundError:
-                    if process.poll() is None:
+                    if not Path("/proc/self/status").exists():
+                        record["memory_sample_status"] = "unavailable_without_procfs"
+                    elif process.poll() is None:
                         raise
-                    record["memory_sample_status"] = "process_exited_before_sample"
+                    else:
+                        record["memory_sample_status"] = "process_exited_before_sample"
                 else:
                     record["process_memory"] = {
                         line.split(":", 1)[0]: line.split(":", 1)[1].strip()
@@ -86,7 +102,8 @@ def replay(certificate, report=None):
             status="strict_entrypoint_failed", artifact=str(record_path.relative_to(ROOT)),
             candidate_found=True, independent_review_complete=False,
         )
-        raise RuntimeError(f"Strict entry point failed; inspect {error_path}")
+        hint = " (killed, probably out of memory: about 45 GB is needed)" if returncode == -9 else ""
+        raise RuntimeError(f"Strict entry point failed{hint}; inspect {error_path}")
     checked = json.loads(output_path.read_text())
     if checked["status"] != "VERIFIED_COUNTEREXAMPLE" or not checked["qualifies"]:
         raise ValueError("A zero process exit did not produce the required strict verdict")
@@ -125,7 +142,8 @@ def replay(certificate, report=None):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("certificate", type=Path, nargs="?", default=HERE / "full-certificate.json")
+    parser.add_argument("certificate", type=Path, nargs="?",
+                        help="existing certificate in this directory; default: rebuild it first")
     parser.add_argument("--report", type=Path)
     args = parser.parse_args()
-    replay(args.certificate, args.report)
+    replay(args.certificate or build_certificate(), args.report)
