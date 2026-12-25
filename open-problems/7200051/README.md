@@ -14,6 +14,16 @@ Kusner's 1983 conjecture asserts that an equilateral set in $\ell_1^d$ has cardi
 
 - Exact value of the unrestricted 11-point minimum aspect ratio in l_1^5 and Kusner's conjecture in dimensions d >= 7
 
+## Reproduce
+
+From the repository root, after `python -m pip install -r requirements.txt`:
+
+```bash
+python open-problems/7200051/check_robust_clipping_gap.py
+```
+
+It finishes in under a second. Success is exit code 0 and `"ok": true`. The analytic part of the argument is in `robust_clipping_gap.md` and is not checked by the script.
+
 ## Files
 
 | File | Purpose |
@@ -26,4 +36,5 @@ Kusner's 1983 conjecture asserts that an equilateral set in $\ell_1^d$ has cardi
 | `check_robust_clipping_gap.py` | Mathematical proof / verification artifact |
 | `check_endpoint_chain_cover.py` | Mathematical proof / verification artifact |
 | `configuration-115-106.json` | Mathematical proof / verification artifact |
+| `jacobian/robust-threshold.*.json` | Recorded input, contract and output of the threshold computation |
 | `verification-summary.json` | Structured verification summary |
