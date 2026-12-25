@@ -14,6 +14,16 @@ Ronald Graham conjectured in 1989 that the pebbling number of a Cartesian produc
 
 - Configurations on L box L with support size >= 6 and unrestricted Graham's pebbling conjecture
 
+## Reproduce
+
+From the repository root, after `python -m pip install -r requirements.txt`:
+
+```bash
+python open-problems/3102/test_discharge_cover.py
+```
+
+It runs seven regression tests of the covering code in about a second and ends with `OK`. It needs NumPy and SciPy. These are tests of the method, not a replay of the full support-five coverage: the coverage certificates are not published here, so the `run` commands in `support_five.md` cannot be repeated from this directory.
+
 ## Files
 
 | File | Purpose |
@@ -25,4 +35,6 @@ Ronald Graham conjectured in 1989 that the pebbling number of a Cartesian produc
 | `fiber_discharge.py` | Mathematical proof / verification artifact |
 | `pebbling.py` | Mathematical proof / verification artifact |
 | `test_discharge_cover.py` | Mathematical proof / verification artifact |
+| `fan_bound.py`, `multistage.py`, `solve_configuration.py` | Helper functions used by the check, excerpted from the original project |
+| `multistage_template.json` | Move template used as test input |
 | `verification-summary.json` | Structured verification summary |
