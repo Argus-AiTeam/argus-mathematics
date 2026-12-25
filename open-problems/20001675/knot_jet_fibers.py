@@ -119,7 +119,7 @@ def disk_summary(n, edges):
 
 
 def jacobian_evidence(exact):
-    folder = ROOT / "research/jacobian"
+    folder = ROOT
     operation = "matrix.symbolic.determinant.compute"
     payload = json.loads((folder / "knot-jet-input.json").read_text())
     response = json.loads((folder / "knot-jet-output.json").read_text())
@@ -445,14 +445,15 @@ def certify():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    mode = parser.add_mutually_exclusive_group(required=True)
+    mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--certify", action="store_true")
-    mode.add_argument("--check", type=Path)
+    mode.add_argument("--check", type=Path, default=ROOT / "knot_jet_fibers.json",
+                      help="retained certificate to replay (default: %(default)s)")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     if args.certify and args.output is None:
         parser.error("--certify requires --output")
-    if args.check and args.output is not None:
+    if not args.certify and args.output is not None:
         parser.error("--check cannot be combined with --output")
     certificate = certify()
     serialized = json.loads(json.dumps(certificate))
