@@ -10,13 +10,11 @@ import time
 
 
 HERE = Path(__file__).resolve().parent
-ROOT = next(p for p in HERE.parents if (p / "scripts/rainbow.py").is_file())
-sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "research/global-palette-compression")]
+ROOT = HERE
+sys.path.insert(0, str(HERE))
 
-from campaign_status import publish
-from capacity import palette_graph
 from rainbow import analyze
-from reduce_copies import fixed_data, replay, size, write_json
+from replay_support import fixed_data, palette_graph, publish, replay, size, write_json
 
 
 def materialize(copies_path, output, public=True):
@@ -146,6 +144,6 @@ def materialize(copies_path, output, public=True):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--copies", type=Path, default=HERE / "copies-6000.json")
-    parser.add_argument("--output", type=Path, default=HERE / "full-certificate.json")
+    parser.add_argument("--output", type=Path, default=HERE / "replay-certificate.json")
     args = parser.parse_args()
     materialize(args.copies.resolve(), args.output.resolve())

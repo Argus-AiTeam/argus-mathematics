@@ -18,6 +18,26 @@ Under the source-aligned formulation of Sullivan's Conjecture 6.1 where a simple
 
 In addition, `rainbow_boundaries.md` records exhaustive finite exclusions for all digon-free patterns with $n\le4, k\le3$ ($34{,}012{,}224$ patterns at $n=4$) and exact nonnegative integer Farkas dual certificates excluding all $1{,}854$ coefficient systems ($27{,}702$ retained templates) under independent-set blow-ups of $n\le4$ templates.
 
+## Reproduce
+
+From the repository root:
+
+```bash
+python3 open-problems/20001036/replay_entrypoint.py
+```
+
+- **Dependencies:** Python 3.10+ standard library only. Tested on Linux.
+- **Resources:** about 45 GB of RAM and 3.5 GB of free disk. The strict checker loads the whole 3.2 GB certificate, with all 273,052,739 states, into memory.
+- **Time:** about 10 minutes on one core. Progress is printed every 30 seconds.
+
+The full certificate is too large to publish, so the script first rebuilds it from `copies-6000.json` and compares the rebuilt graph with the published record in `full-certificate.construction.json`. It then runs `verify_rainbow_certificate.py --require-counterexample` on every arc and state, and checks every vertex's deficit. Success is exit code 0 and a last line containing `"status": "VERIFIED_COUNTEREXAMPLE"`, `"vertices": 5454`, `"minimum_deficit": 1` and `"no_rainbow_cycle": true`.
+
+Everything it writes is named `replay-certificate.*` in this directory, is ignored by git, and can be deleted afterwards. To check an existing certificate without rebuilding it, pass its path; it must be in this directory, next to its `.construction.json` file.
+
+For a check that takes under a second, `python3 open-problems/20001036/verify_optimality.py` verifies the vertex-count optimality certificate only.
+
+The commands in `counterexample.md` are the original campaign's and refer to its unpublished directory layout. `verify_coalescing.py` is not part of this replay: it needs the 1,854-system dual certificate file, which is not published here.
+
 ## Files
 
 | File | Purpose |
@@ -36,6 +56,7 @@ In addition, `rainbow_boundaries.md` records exhaustive finite exclusions for al
 | `jacobian-integer-5453-output.json` | Jacobian QF_LIA SMT output (`UNSAT`) |
 | `materialize.py` | Deterministic generator reconstructing the 5,454-vertex, 11,792,572-arc graph |
 | `replay_entrypoint.py` | End-to-end materialization and strict verification entrypoint |
+| `replay_support.py` | Helpers shared by `materialize.py` and `replay_entrypoint.py` |
 | `baseline_verifier.py` | Reference state-transition verifier |
 | `full-certificate.verification.json` | Verification receipt (`VERIFIED_COUNTEREXAMPLE`, 5,454 vertices) |
 | `reviewer-strict-replay.json` | Independent Reviewer strict replay summary |
