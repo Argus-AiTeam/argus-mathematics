@@ -1,5 +1,4 @@
 import json
-import sys
 from fractions import Fraction
 from itertools import combinations_with_replacement
 from math import comb
@@ -8,7 +7,6 @@ from time import perf_counter
 
 
 ROOT = Path(__file__).resolve().parent
-sys.path.insert(0, str(ROOT.parent / "projective-cross-ratio"))
 from verify_projective import (
     add,
     check_parameters,

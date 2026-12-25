@@ -14,6 +14,16 @@ Agrawal's conjecture predicts that if $n \ge 2$ is coprime to $r$ and $F_n(X) = 
 
 - Unrestricted squarefree composite counterexamples to Agrawal's conjecture
 
+## Reproduce
+
+From the repository root, after `python -m pip install -r requirements.txt`:
+
+```bash
+python open-problems/9400114/verify_short_arc.py
+```
+
+It finishes in about a second. Success is exit code 0 and `"status": "passed"`. It also writes its report to `short_arc_checks.json` in this directory, which git ignores. These are finite checks; the general proof is in `cubic_obstruction.md`.
+
 ## Files
 
 | File | Purpose |
@@ -27,4 +37,6 @@ Agrawal's conjecture predicts that if $n \ge 2$ is coprime to $r$ and $F_n(X) = 
 | `verify_short_arc.py` | Mathematical proof / verification artifact |
 | `inverse_frobenius.md` | Mathematical proof / verification artifact |
 | `verify_inverse_frobenius.py` | Mathematical proof / verification artifact |
+| `verify_projective.py` | Helper functions used by the check, excerpted from the original project |
+| `jacobian_gap_payload.json`, `jacobian_gap_output.json` | Recorded input and output of the factorization |
 | `verification-summary.json` | Structured verification summary |
