@@ -14,6 +14,18 @@ Sheehan conjectured in 1975 that no finite simple $r$-regular graph ($r \ge 3$) 
 
 - Unrestricted Sheehan's conjecture for 4-regular simple graphs of treewidth >= 6
 
+## Reproduce
+
+From the repository root, after `python -m pip install -r requirements.txt`:
+
+```bash
+python open-problems/3167/verify_marked_closure.py
+```
+
+It rebuilds all 3,917 rows of `marked_support.frontier.json` and checks that the 3,643 active states are closed under every operation, in about 20 seconds. Success is exit code 0 and `"all_orders_quartic_treewidth_four_exclusion": true`. Pass another certificate path to check that file instead, and `--output FILE` to save the report.
+
+This covers treewidth at most **four**. The 152,441-state carrier for treewidth five is a separate computation whose data is not published here.
+
 ## Files
 
 | File | Purpose |
@@ -29,4 +41,6 @@ Sheehan conjectured in 1975 that no finite simple $r$-regular graph ($r \ge 3$) 
 | `marked_support.md` | Mathematical proof / verification artifact |
 | `marked_support.py` | Mathematical proof / verification artifact |
 | `verify_marked_closure.py` | Mathematical proof / verification artifact |
+| `full_signatures.py`, `routing_signatures.py` | Helper functions used by the check, excerpted from the original project |
+| `marked_support.frontier.json` | Closure certificate for treewidth at most four |
 | `verification-summary.json` | Structured verification summary |

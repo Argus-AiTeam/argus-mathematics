@@ -274,13 +274,19 @@ def check(path):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("certificate", type=Path)
-    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument(
+        "certificate",
+        type=Path,
+        nargs="?",
+        default=Path(__file__).resolve().with_name("marked_support.frontier.json"),
+    )
+    parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     start = time.monotonic()
     result = check(args.certificate)
     result["elapsed_seconds"] = round(time.monotonic() - start, 6)
-    args.output.write_text(json.dumps(result, indent=2) + "\n")
+    if args.output:
+        args.output.write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps(result), flush=True)
 
 
