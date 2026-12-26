@@ -9,16 +9,23 @@ import json
 from math import prod
 from pathlib import Path
 import subprocess
+import sys
 
 
-ROOT = Path(__file__).resolve().parents[1]
-PREFIX = ROOT / "research" / "affine_orthogonal_runge"
+ROOT = Path(__file__).resolve().parent
+PREFIX = ROOT / "affine_orthogonal_runge"
+# The retained certificate records artifact names in the original project layout.
+RECORDED_ROOT = Path("research")
 OPERATION = "group.order.compute"
-ARGUS_PYTHON = "/home/argustest/zimo/argus-live-update/.venv/bin/python"
+ARGUS_PYTHON = sys.executable
 
 
 def artifact(suffix: str) -> Path:
     return PREFIX.with_name(PREFIX.name + suffix)
+
+
+def recorded_name(path: Path) -> str:
+    return str(RECORDED_ROOT / path.name)
 
 
 def read_json(path: Path):
@@ -229,8 +236,8 @@ def adapter_evidence() -> dict:
     }
     return {
         "operation_id": OPERATION,
-        "payload_file": str(artifact("_jacobian_payload.json").relative_to(ROOT)),
-        "typed_output_file": str(artifact("_jacobian_result.json").relative_to(ROOT)),
+        "payload_file": recorded_name(artifact("_jacobian_payload.json")),
+        "typed_output_file": recorded_name(artifact("_jacobian_result.json")),
         "server": result["server"],
         "protocol_version": result["protocol_version"],
         "transport": result["transport"],
@@ -245,7 +252,7 @@ def adapter_evidence() -> dict:
 
 
 def reviewed_g4_input() -> dict:
-    path = ROOT / "research/k8_56_theta_2cover_extension_stability_certificate.json"
+    path = ROOT / "k8_56_theta_2cover_extension_stability_certificate.json"
     old = read_json(path)
     table = old["complete_subspace_orbit_enumeration"]
     group = old["exact_finite_group_replay"]
@@ -255,7 +262,7 @@ def reviewed_g4_input() -> dict:
     assert group["minimal_subgroup_orbit_sizes"] == [128, 128]
     assert group["point_stabilizer_orbit_sizes"] == [1, 120, 135]
     assert group["affine_action_primitive"] is True
-    state = read_json(ROOT / "research/MATH_STATE.json")
+    state = read_json(ROOT / "MATH_STATE.json")
     claim_id = "K-K8-56-THETA-2COVER-EXTENSION-STABILITY"
     claim = max(
         (entry for entry in state["claims"] if entry["claim_id"] == claim_id),
@@ -270,15 +277,15 @@ def reviewed_g4_input() -> dict:
         and entry["tier"] == "judgement"
         and entry["verdict"] == "supports"
         and entry["produced_by"].startswith("reviewer:")
-        and entry["artifact"] == str(path.relative_to(ROOT))
+        and entry["artifact"] == recorded_name(path)
     ]
     assert reviews, "Current reviewed g=4 prerequisite is missing"
-    graph = read_json(ROOT / "research/PROOF_GRAPH.json")
+    graph = read_json(ROOT / "PROOF_GRAPH.json")
     assert graph["nodes"][claim_id]["reviewer_confirmed"] is True
     return {
         "claim_id": claim_id,
         "claim_version": claim["version"],
-        "artifact": str(path.relative_to(ROOT)),
+        "artifact": recorded_name(path),
         "reviewers": sorted(reviews),
         "minimum_intransitive_index": 240,
         "attaining_orbit_sizes": [128, 128],

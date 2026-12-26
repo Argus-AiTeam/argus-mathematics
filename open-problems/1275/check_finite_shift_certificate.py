@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
 """Replay the exact algebra in finite_shift_obstruction.md, not its analysis.
 
-Run from the campaign root:
-  /home/argustest/zimo/argus-live-update/.venv/bin/python \
-      research/check_finite_shift_certificate.py
+Run from any directory:
+  python check_finite_shift_certificate.py
 
-Requires the already installed SymPy. No network or Jacobian process is needed.
+Requires SymPy. No network or Jacobian process is needed.
 """
 
 import json
@@ -213,10 +212,7 @@ def main():
             "and the all-extension essential-spectrum theorem require the prose proof."
         ),
         "proof": "finite_shift_obstruction.md",
-        "replay": (
-            "/home/argustest/zimo/argus-live-update/.venv/bin/python "
-            "research/check_finite_shift_certificate.py"
-        ),
+        "replay": "python check_finite_shift_certificate.py",
         "sympy_version": sp.__version__,
         "jacobian_server_version": response["server"]["version"],
         "jacobian_protocol": response["protocol_version"],

@@ -14,6 +14,16 @@ We prove the Alon--Jaeger--Tarsi conjecture in dimensions eight and nine over th
 
 - Dimensions n >= 10 over F_5 and prime fields 7 <= p <= 61, p = 79 in general dimension
 
+## Reproduce
+
+From the repository root, after `python -m pip install -r requirements.txt`:
+
+```bash
+python open-problems/3059/test_permanent_amplification.py
+```
+
+It runs four exact regression tests in under a second and ends with `OK`. They are bounded checks; the general statement rests on the written proof.
+
 ## Files
 
 | File | Purpose |
@@ -25,4 +35,6 @@ We prove the Alon--Jaeger--Tarsi conjecture in dimensions eight and nine over th
 | `zero_profile_final.md` | Mathematical proof / verification artifact |
 | `zero_profile_final.py` | Mathematical proof / verification artifact |
 | `test_permanent_amplification.py` | Mathematical proof / verification artifact |
+| `near_equality.py`, `torus.py` | Helper functions used by the check, excerpted from the original project |
+| `jacobian_amplification_permanent_payload.json`, `jacobian_amplification_permanent_result.json` | Recorded input and output of the 9x9 permanent computation |
 | `verification-summary.json` | Structured verification summary |

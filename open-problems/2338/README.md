@@ -14,6 +14,16 @@ In connection with Erd\H{o}s Problem~\#849 on integers occurring with multiplici
 
 - Complete classification of all integers appearing at least five times in Pascal's triangle
 
+## Reproduce
+
+From the repository root, after `python -m pip install -r requirements.txt`:
+
+```bash
+python open-problems/2338/affine_orthogonal_runge_verify.py verify
+```
+
+It recomputes the certificate for the affine orthogonal theorem and compares it with the published one, in under a second. The `g=4` enumeration is read from its recorded certificate, not rerun. The `execute` action needs the Argus runtime, which is not in this repository.
+
 ## Files
 
 | File | Purpose |
@@ -26,4 +36,7 @@ In connection with Erd\H{o}s Problem~\#849 on integers occurring with multiplici
 | `affine_orthogonal_runge_theorem.md` | Mathematical proof / verification artifact |
 | `affine_orthogonal_runge_verify.py` | Mathematical proof / verification artifact |
 | `k8_56_theta_true_descent_global_saturation_sprime_proof.md` | Mathematical proof / verification artifact |
+| `affine_orthogonal_runge_certificate.json` | Certificate the replay is compared with |
+| `affine_orthogonal_runge_jacobian_*.json` | Recorded input, contract, output and status of the group-order computation |
+| `k8_56_theta_2cover_extension_stability_certificate.json` | Recorded `g=4` enumeration used as input |
 | `verification-summary.json` | Structured verification summary |

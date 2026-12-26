@@ -14,6 +14,16 @@ In connection with the Galashin--Lam problem on whether the recursive $\mathbb{F
 
 - Reduced simple plabic graphs and mutation-equivalence invariance of full two-variable HOMFLY-PT polynomials
 
+## Reproduce
+
+From the repository root, after `python -m pip install -r requirements.txt`:
+
+```bash
+python open-problems/20001675/knot_jet_fibers.py
+```
+
+It recomputes the whole certificate exactly and compares it with `knot_jet_fibers.json`, in about 30 seconds. Success is exit code 0 and `186 zero residuals; 24 exactly decoded words`. It checks explicit small cases; the statement for all `r` and `m` rests on the written proof.
+
 ## Files
 
 | File | Purpose |
@@ -26,4 +36,8 @@ In connection with the Galashin--Lam problem on whether the recursive $\mathbb{F
 | `full_jet_scalar_fibers.md` | Mathematical proof / verification artifact |
 | `knot_jet_fibers.md` | Mathematical proof / verification artifact |
 | `knot_jet_fibers.py` | Mathematical proof / verification artifact |
+| `exponential_fibers.py`, `full_jet_scalar_fibers.py`, `jet_fibers.py`, `joint_refinement.py`, `plabic_realization.py`, `polarized_jet_fibers.py`, `refinement_obstruction.py`, `rooted_trees.py` | Helper functions used by the check, excerpted from the original project |
+| `knot_jet_fibers.json` | Certificate the replay is compared with |
+| `joint_certificate.json`, `scalar_fibers.json` | Input certificates from the earlier steps |
+| `knot-jet-*.json` | Recorded input, contract, output and status of the determinant computation |
 | `verification-summary.json` | Structured verification summary |

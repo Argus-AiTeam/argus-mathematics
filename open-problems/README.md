@@ -293,7 +293,7 @@ python open-problems/3167/verify_marked_closure.py
 python open-problems/20001675/knot_jet_fibers.py
 python open-problems/1275/check_finite_shift_certificate.py
 python open-problems/9400114/verify_short_arc.py
-python open-problems/2338/affine_orthogonal_runge_verify.py
+python open-problems/2338/affine_orthogonal_runge_verify.py verify
 ```
 
 ---
