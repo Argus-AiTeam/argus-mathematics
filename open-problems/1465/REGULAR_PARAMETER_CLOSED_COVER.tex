@@ -11,7 +11,7 @@
 \newtheorem{lemma}{Lemma}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\id}{\mathrm{id}}
-\title{An Exact Obstruction to the Local-Finiteness Premise\\in Fu's Theorem 2.8}
+\title{A Closed-Piece Obstruction for the Regular Parameter Locus of Fu 2026}
 \author{}
 \date{}
 
@@ -19,19 +19,7 @@
 \maketitle
 
 \begin{abstract}
-We give an explicit allowed polynomial system for which the regular-parameter
-set appearing in Theorem 2.8 of Y.~Fu, \emph{Towards Trans-Exponential
-O-minimal Expansion of the Real Ordered Field}, cannot possess the locally
-finite closed-simplex triangulation required by the argument.  The example is
-the one-variable system $P(x,l_1,l_2,\epsilon,\delta)=x^2$.  On a fixed
-identity-coordinate slice, the regular-parameter set is exactly
-$[-1,1]\setminus\{0\}$, hence is not closed.  A locally finite union of closed
-simplices in the full ambient parameter space is closed, giving an immediate
-contradiction.  If the word ``simplex'' is instead interpreted as an open
-simplex interior, the membership conclusion used in Claim 2.9 does not follow
-from density and local finiteness.  Thus the displayed construction route has
-a precise gap.  This note does not claim a counterexample to o-minimality or a
-solution of the general trans-exponential problem.
+For the allowed system $P(x,l_1,l_2,\epsilon,\delta)=x^2$ in Fu (2026), the identity-coordinate regular-parameter slice is $[-1,1]\setminus\{0\}$. An ambient-locally-finite cover by closed pieces would have a closed union. We prove that no such cover exists for this regular locus. The paper’s triangulation premise and use of piece closures are separate.
 \end{abstract}
 
 \section{The source premise}
@@ -46,9 +34,7 @@ define a parameter set $G$ and the regular locus
 Theorem 2.8 assumes a triangulation $\{\Delta_\alpha\}$ of $R$ with the
 following ambient local-finiteness property: every point of
 $G\times[-1,1]^{2n+2}$ has a neighborhood intersecting only finitely many
-$\Delta_\alpha$.  The proof then uses density of $R$ to assert in Claim 2.9
-that each point of the compact identity slice belongs to one of finitely many
-such simplices.
+$\Delta_\alpha$.  The printed Claim 2.9 uses density of $R$ to put each point of the compact identity slice in the closure $\overline F$ of one of finitely many pieces $F$.
 
 \section{The explicit system}
 
@@ -94,7 +80,7 @@ $\eta=0$, the zero $x=0$ has derivative zero and is singular.  These three
 cases prove the equality.
 \end{proof}
 
-\section{Failure of ambient local finiteness}
+\section{Obstruction to an ambient-locally-finite closed cover}
 
 \begin{theorem}
 The regular locus $R$ for the system above admits no triangulation by closed
@@ -115,24 +101,10 @@ $\Delta_i$.  Because $\Delta_i$ is closed, their limit $p_0$ also lies in
 $\Delta_i\subset R$, a contradiction.
 \end{proof}
 
-Equivalently, a locally finite union of closed subsets is closed.  The
-sequence above exhibits directly that $R$ is not closed in the ambient space,
-so the first bullet of Theorem 2.8 cannot hold under the closed-simplex
-meaning used by its proof.
+Equivalently, a locally finite union of closed subsets is closed. This argument concerns covers whose pieces are closed in the ambient space.
 
-\section{Why open simplex interiors do not repair the argument}
-
-One might instead call the relative interiors of simplices the members of a
-triangulation.  Such pieces need not be closed, so the preceding topological
-contradiction would not apply verbatim.  However, Fu's Claim 2.9 uses density
-and local finiteness to conclude that a limit point on the identity slice
-\emph{belongs} to one of the finitely many simplices.  For a decomposition by
-open simplex interiors, a sequence may converge to a proper face without the
-limit belonging to any of the interiors containing the sequence.  The
-displayed points $p_{-1/j}\to p_0$ give exactly this failure mode.  Thus either
-the simplices are closed, in which case the assumed ambient local finiteness
-is impossible, or they are open interiors, in which case Claim 2.9 requires a
-new argument.
+\section{Relation to the source}
+On the printed page 13 of arXiv:2604.03477v2, Claims 2.9 and 2.10 use $\overline F$. Local finiteness and density can put a limit point outside a piece in its closure. For instance, $0\in\overline{(-1,0)}$ even though $0$ is missing from the regular slice.
 
 \section{Formal and independent verification}
 
@@ -144,21 +116,10 @@ The accompanying Lean 4 development proves:
   \item this slice is not closed; and
   \item it cannot be a locally finite union of closed pieces.
 \end{enumerate}
-The development compiles with Lean 4.31.0, contains no proof holes, and passes
-the recorded axiom audit.  A separate Reviewer checked the source definitions,
-the admissibility of the $P=x^2$ system, the mapping from the paper's parameter
-space to the formal slice, and the use of the closed-simplex interpretation in
-Claim 2.9.
+The recorded Lean 4.31.0 check covers the displayed slice and the closed-cover argument.
 
 \section{Scope of the conclusion}
-
-The conclusion is a correction to the proof route, not a counterexample to
-the conditional conclusion of Theorem 2.8 and not a counterexample to
-o-minimality.  The example proves that the stated triangulation premise is not
-available for all allowed systems and that the proof cannot obtain it merely
-from density of the regular locus.  Consequently, the o-minimality construction
-depending on this step requires a replacement argument or a strengthened
-hypothesis.
+The calculation concerns the closed-cover interpretation. The source triangulation condition, the conditional theorem and the o-minimality question remain open to this check.
 
 \section*{Primary source}
 

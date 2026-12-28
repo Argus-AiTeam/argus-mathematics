@@ -5,7 +5,11 @@
 **Status:** independently_verified<br>
 **Classification:** `formal_artifact_refutation`<br>
 **Field:** extremal graph theory<br>
-**Decided scope:** connected triangle-free graphs on n vertices requiring h_4(G) >= (1-eta)n new edges for every eta > 0 (Lean 4 verified)
+**Decided scope:** For every 0<eta<1 and all sufficiently large n, some connected triangle-free n-vertex graph has h_4(G) >= (1-eta)n (Lean 4 verified)
+
+## Correction (28 December 2026)
+
+The earlier summary omitted “for all sufficiently large $n$.” A model-assisted recheck restored that qualifier, which was already present in the theorem.
 
 ## Open boundaries
 

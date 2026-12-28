@@ -1,23 +1,6 @@
-# Fu regularity route: exact local-finiteness obstruction
+# Closed-piece obstruction for the regular parameter locus
 
-## Verdict
-
-Fu's Theorem 2.8 regularity premise fails as stated. The failure is exact and
-does not depend on the choice of Abel function: the allowed system
-
-\[
-n=1,\qquad k=u=0,\qquad
-P(x,l_1,l_2,\epsilon,\delta)=x^2
-\]
-
-has a regular-parameter set \(R\) that is not closed in the full parameter
-space. A triangulation by closed simplices that is locally finite over that
-full space would have closed union, so the first bullet of Theorem 2.8 cannot
-hold. The compatibility bullet with the cells \(D_i\) cannot repair a failure
-of the first bullet.
-
-This refutes this concrete construction route, not the campaign's unrestricted
-negative claim. No o-minimal counterexample is certified.
+For the allowed system $P(x,l_1,l_2,\epsilon,\delta)=x^2$, the regular parameter locus is not closed in the full parameter space. A cover by closed pieces that is locally finite over that space would have a closed union. The closed-cover result does not rule out the source triangulation premise, whose proof uses closures of the pieces.
 
 ## Archived primary source and exact objects
 
@@ -92,7 +75,7 @@ eventually. This is exactly the domination quantifier in `OBJECTIVE.md`;
 the threshold may depend on \(r\). Thus growth is not the unresolved clause.
 O-minimality is.
 
-## Exact violation of Theorem 2.8
+## Exact obstruction to an ambient-locally-finite closed cover
 
 Take the allowed system above. Here \(m=3n+k+u+2=5\). Fix arbitrary
 \((l,\epsilon,\delta)\in[-1,1]^4\) and consider the identity-coordinate slice
@@ -143,36 +126,11 @@ parameter space. On the allowed \(\eta\)-slice its regular set is precisely
 \([-1,1]\setminus\{0\}\); `Main.lean` proves this identity and its
 nonclosedness.
 
-### 3. Local finiteness is impossible
+### 3. Ambient local finiteness for closed pieces
 
-In a standard triangulation, each \(\Delta_\alpha\) is the image of a closed
-finite-dimensional simplex. It is compact, hence closed in the Hausdorff
-ambient parameter space. A locally finite union of closed subsets is closed:
-near any point only finitely many pieces occur, and the finite union is
-locally closed.
+A locally finite union of closed subsets is closed. Here $p_{\eta_j}\to p_0$ with $p_{\eta_j}\in R$ and $p_0\notin R$. If an ambient neighborhood of $p_0$ met only finitely many closed pieces covering $R$, one piece would contain a subsequence and hence $p_0$. Thus the regular locus has no ambient-locally-finite cover by closed pieces.
 
-Equivalently, apply the first bullet at \(p_0\). All sufficiently large
-\(p_{\eta_j}\) lie in its neighborhood. If only finitely many simplices meet
-that neighborhood, one closed simplex contains a convergent subsequence and
-therefore contains \(p_0\), contradicting
-\(\Delta_\alpha\subseteq R\).
-
-Thus every triangulation of \(R\) has infinitely many members meeting every
-ambient neighborhood of \(p_0\). This is the requested explicit quantified
-violation:
-
-\[
-\forall\{\Delta_\alpha\}\text{ triangulating }R,\quad
-\forall U\ni p_0,\quad
-\#\{\alpha:U\cap\Delta_\alpha\neq\varnothing\}=\infty.
-\]
-
-The paper's own Claim 2.9 uses the closed-simplex interpretation when it
-infers membership in a simplex from density and local finiteness. If
-"\(\Delta_\alpha\)" were instead reinterpreted as open simplex interiors,
-that inference is invalid at the displayed \(p_0\), so the proof of Theorem
-2.8 would no longer establish its conclusion. That reinterpretation cannot
-rescue Theorem 1.1.
+Claims 2.9 and 2.10 on printed page 13 use membership in $\overline F$. For example, the open piece $(-1,0)$ of the punctured slice has $0$ in its closure. The closed-cover obstruction does not rule out the stated triangulation premise.
 
 ## Rerun
 
@@ -188,11 +146,7 @@ The exact algebraic and topological core is checked by:
   --project-root /home/argustest/zimo/counterexample-batch-1/campaigns/1465
 ```
 
-The bounded Jacobian operation
-`implication_system.closure.compute` checks only the finite dependency chain
-from the exact slice facts to failure of the theorem application. Its
-discovery result, typed contract, exact payload, typed output, and run status
-are stored beside this report. It is a bookkeeping check, not the proof.
+The bounded Jacobian operation in the attached archive replays a finite chain recorded under the earlier closed-piece interpretation.
 
 ## Comparison with the objective
 
@@ -201,10 +155,8 @@ are stored beside this report. It is a bookkeeping check, not the proof.
 | Expansion of the actual real field | Fu uses \(\mathbb R_{\mathrm{an},\exp,\phi}\). |
 | Definable unary witness | The inverse-tail extension \(T\) is definable. |
 | Domination of every fixed iterate | Proved above from the Abel equation and Proposition 1.2.1. |
-| O-minimality | Not obtained: the stated Theorem 2.8 premise fails for \(P=x^2\). |
+| O-minimality | The closed-cover obstruction leaves the source criterion open to this check. |
 | Unconditional counterexample | **No.** |
 | Unrestricted negative theorem | **Still open.** |
 
-The strongest concrete Fu construction is therefore retired for a new exact
-mathematical reason. This does not revive or re-certify the preserved
-exhausted-boundary report.
+The calculation above establishes the closed-piece obstruction for this polynomial system.

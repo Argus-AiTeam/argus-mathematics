@@ -29,6 +29,8 @@
 
 本仓库集中归档 **Argus** 自治数学研究项目已形成完整证据链的数学定理、显式反例与形式化/符号复算证书。本仓库不堆砌未验证的模型对话，[`open-problems/<ID>/`](./) 下的每一个成果包均围绕**严格的数学命题、可独立重跑的精确证书（Farkas 对偶、SMT/ILP、$\mathbb{F}_2$-Magnus 代数、PARI/GP 数域下降、Lean 4 内核）以及明确的适用边界**构建，并配有独立编译的 AMS LaTeX 学术论文（`ARGUS_RESULT_<ID>_TECHNICAL_REPORT.pdf` 与 `.tex` 源码）。
 
+**2026 年 12 月 28 日更正** — [1138](1138/README.md#correction-28-december-2026), [1465](1465/README.md#correction-28-december-2026), [2215](2215/README.md#correction-28-december-2026), [2338](2338/README.md#correction-28-december-2026), [2662](2662/README.md#correction-28-december-2026), [20000786](20000786/README.md#correction-28-december-2026), [20001904](20001904/README.md#correction-28-december-2026), [2305027](2305027/README.md#correction-28-december-2026), [9400078](9400078/README.md#correction-28-december-2026)
+
 截至 **2026 年 11 月 5 日**，仓库共收录 **84 个独立开放问题正式成果包**（**748 个带 SHA-256 校验值的公开产物**），以及一份关于 Argus 在 OpenAI `openai/math` 论文集上工作的报告（[`../openai-math/README.zh-CN.md`](../openai-math/README.zh-CN.md)）：
 
 | 类别 | 数量 | 说明 |
@@ -58,7 +60,7 @@
 |---|---|---:|---:|---:|
 | [`20001036`](20001036/) | A 5,454-vertex multi-label counterexample to Seymour-Sullivan Conjecture 6.1 and prototype optimality | 9 | 693.6M | $1,783.00 |
 | [`3395`](3395/) | Centered Nuclear Duality, Addition-Aware Pinning, and Relative-Mass Obstructions in Monotone Boolean Circuit Lower Bounds | 2 | 515.9M | $1,469.29 |
-| [`1465`](1465/) | Fu 2026 Theorem 2.8: regularity-premise local-finiteness gap | 1 | 1,730.8M | $1,295.35 |
+| [`1465`](1465/) | A closed-piece obstruction for the regular parameter locus of Fu 2026 | 1 | 1,730.8M | $1,295.35 |
 | [`20000816`](20000816/) | Distinct Hilbert-scheme components sharing a complete unlabelled Grobner fan (AIM Problem 15 / 1.35) | 17 | 292.4M | $1,064.44 |
 | [`2248`](2248/) | Baier-Zhao dispersion scale barriers for quadratic-prime representations n = a p^2 + b (Erdos #676) | 1 | 601.6M | $674.48 |
 | [`20000582`](20000582/) | Moving-window Engel Hilbert cocycles with Omega(sqrt(k)) homogeneous gauge distortion | 1 | 557.8M | $606.57 |
@@ -178,14 +180,14 @@
 | [`1243`](1243/) | [PDF](1243/ARGUS_RESULT_1243_TECHNICAL_REPORT.pdf) | 3×3 平方数幻方 Bremner K3 曲面 18 次域平方类完备性、$\operatorname{rank} E(k)=1$、亏格 161 有理点完全分类与刚性 | 算术几何与丢番图方程 | 已独立验证可发表定理 |
 | [`1187`](1187/) | [PDF](1187/ARGUS_RESULT_1187_TECHNICAL_REPORT.pdf) | Andrews–Curtis 候选表示在 4/5 阶 $\mathbb{F}_2$-Magnus 商群中的扭曲桥不存在定理、全 $\mathrm{Aut}(F_2)$ 排除与 $w_{\mathrm{prim}}(H)\ge 7$ | 组合与几何群论 | 已独立验证可发表定理 |
 | [`9400114`](9400114/) | [PDF](9400114/ARGUS_RESULT_9400114_TECHNICAL_REPORT.pdf) | Agrawal 猜想的无目标素数幂根基约化、短弧交比显式三次方下界 $p\gg r^3$ 与逆 Frobenius 分类 | 计算与代数数论 | 已独立验证可发表定理 |
-| [`2338`](2338/) | [PDF](2338/ARGUS_RESULT_2338_TECHNICAL_REPORT.pdf) | 杨辉三角重数 5 素因子下界（$K(a)\ge 8, \omega(a)\ge 7, 14$）、一致渐近上界 $m(a)\le\omega(a)$、仿射正交群 Runge 定理与 512 次（亏格 1537）超特殊 2-群 $2_+^{1+8}$ 覆盖阻碍（Erdős #849） | 丢番图方程与代数数论 | 已独立验证可发表定理 |
+| [`2338`](2338/) | [PDF](2338/ARGUS_RESULT_2338_TECHNICAL_REPORT.pdf) | 杨辉三角中 $m(a)=5$ 时 $K(a)\ge8$、$\omega(a)\ge7$，四个非平凡列为 $\{5,6,7,8\}$ 时 $\omega(a)\ge14$。当 $a$ 充分大且 $m(a)\ge6$ 时有一致上界 $m(a)\le\omega(a)$、仿射正交群 Runge 定理与 512 次（亏格 1537）超特殊 2-群 $2_+^{1+8}$ 覆盖阻碍（Erdős #849） | 丢番图方程与代数数论 | 已独立验证可发表定理 |
 | [`6800022`](6800022/) | [PDF](6800022/ARGUS_RESULT_6800022_TECHNICAL_REPORT.pdf) | 互反反射对称 Kato–Muroya 亏格 1 四悬链端极小曲面轨迹全部 9 种穿孔分布的全局嵌入不存在定理 | 微分几何与极小曲面 | 已独立验证可发表定理 |
 | [`1285`](1285/) | [PDF](1285/ARGUS_RESULT_1285_TECHNICAL_REPORT.pdf) | 一致自适应符号链 ECM 壳库整数分解程序在 $n$ 比特无平方因子半素数上的最坏情况无条件指数下界 | 计算数论与算术复杂性 | 已独立验证可发表定理 |
 | [`20001675`](20001675/) | [PDF](20001675/ARGUS_RESULT_20001675_TECHNICAL_REPORT.pdf) | 任意喷流深度 $r\ge 1$ 下简单非约化 Plabic 纽结的指数级 HOMFLY-PT 纤维定理（$\log_2|\text{fiber}|\ge(N-8)/(74r^2)$） | 丛代数与纽结多项式 | 已独立验证可发表定理 |
 | [`20000816`](20000816/) | [PDF](20000816/ARGUS_RESULT_20000816_TECHNICAL_REPORT.pdf) | $\mathrm{Hilb}^{4803}(\mathbb{A}^{20}_{\mathbb{C}})$ 不同不可约分支在稠密开集上共享完整无标签 Gröbner 扇 | 代数几何与计算交换代数 | 已独立验证反例（AIM Problem 1.35） |
 | [`20000278`](20000278/) | [PDF](20000278/ARGUS_RESULT_20000278_TECHNICAL_REPORT.pdf) | 特征 13 非 $\mathbb{Q}$-Gorenstein 局部整环的无理 $F$-跳跃数 $\lambda=(53609-\sqrt{17})/48$ | 交换代数与正特征奇点 | 已独立验证反例（AIM Problem 1.3） |
 | [`2884`](2884/) | [PDF](2884/ARGUS_RESULT_2884_TECHNICAL_REPORT.pdf) | K3 Problem 4.8 任意 $X$ 稳定化反例与固定 $E(2)_{6_3}\to E(2)_{19nh_{78}}$ 七步 PL/光滑构造 | 光滑四维流形与纽结手术 | 已独立验证反例与构造定理 |
-| [`1465`](1465/) | [PDF](1465/ARGUS_RESULT_1465_TECHNICAL_REPORT.pdf) | Fu 2026 定理 2.8 正则性局部有限前提漏洞及 Lean 4 逻辑核心验证 | 模型论与 o-极小结构 | 已独立验证前提反例 |
+| [`1465`](1465/) | [PDF](1465/ARGUS_RESULT_1465_TECHNICAL_REPORT.pdf) | Fu 2026 正则参数集的局部有限闭片覆盖障碍 | 模型论与 o-极小结构 | Lean 4 已核对逻辑核心 |
 | [`20001849`](20001849/) | [PDF](20001849/ARGUS_RESULT_20001849_TECHNICAL_REPORT.pdf) | Flying wings ($n=3,\alpha=1/2$) 反驳全尺度空间塌缩下三维稳态 Ricci 孤立子唯一性 | 微分几何与 Ricci 流 | 已独立验证反例（AIMPL 6.7） |
 | [`20000715`](20000715/) | [PDF](20000715/ARGUS_RESULT_20000715_TECHNICAL_REPORT.pdf) | $\eta^{24}$ 的显式三阶非线性微分方程与全阶齐次 $\mathbb{C}(q)$-线性 ODE 阻碍定理 | 模形式与微分代数 | 已独立验证阻碍定理（AIM 1.2） |
 
@@ -195,11 +197,11 @@
 
 | 编号 | 论文 | 成果名称与核心结论 | 领域 | 状态 |
 |---|---|---|---|---|
-| [`1138`](1138/) | [PDF](1138/ARGUS_RESULT_1138_TECHNICAL_REPORT.pdf) | 二进 Enriques 乘积 $C\times S_{\text{new}}$ 对一切正亏格复曲线 $C$ 的普适全迷向定理（$\dim_{\mathbb{F}_2} A_C\le g$）与亏格成正比整系数霍奇缺陷（$\dim_{\mathbb{F}_2} D_C\ge g$） | 代数几何与霍奇理论 | 已独立验证可发表定理 |
+| [`1138`](1138/) | [PDF](1138/ARGUS_RESULT_1138_TECHNICAL_REPORT.pdf) | 二进 Enriques 乘积 $C\times S_{\text{new}}$ 对一切正亏格光滑射影连通复曲线 $C$ 的普适全迷向定理（$\dim_{\mathbb{F}_2} A_C\le g$）与亏格成正比整系数霍奇缺陷（$\dim_{\mathbb{F}_2} D_C\ge g$） | 代数几何与霍奇理论 | 已独立验证可发表定理 |
 | [`20002392`](20002392/) | [PDF](20002392/ARGUS_RESULT_20002392_TECHNICAL_REPORT.pdf) | 半空间 $\mathbb{R}^3_+$ 无滑移边界下仅假设速度衰减 $|U(y)|\le C/(1+|y|)$ 的后向自相似 Navier–Stokes 对齐剖面完整排除定理 | 偏微分方程与流体力学 | 已独立验证可发表定理 |
 | [`40`](40/) | [PDF](40/ARGUS_RESULT_40_TECHNICAL_REPORT.pdf) | 变半径周期余弦管壁（$0<|\kappa|\le 1/10$）轴对称 Euler 流笛卡尔逆对数发散反例与共形曲率响应闭合定理 | 偏微分方程与流体力学 | 已独立验证可发表定理 |
 | [`1275`](1275/) | [PDF](1275/ARGUS_RESULT_1275_TECHNICAL_REPORT.pdf) | Hilbert–Pólya 有限移位膨胀算子限制 $D|_{P(S)C_c^\infty(0,\infty)}$ 的全实轴本质谱阻碍定理 $\sigma_{\mathrm{ess}}(\widetilde{D})=\mathbb{R}$ | 谱理论与解析数论 | 已独立验证可发表定理 |
-| [`9400078`](9400078/) | [PDF](9400078/ARGUS_RESULT_9400078_TECHNICAL_REPORT.pdf) | $\mathrm{GL}_4$ 分歧型尖点自守表示违背温和性的无条件密度上界 $\ll_\varepsilon q^{3-4\tau+\varepsilon}$（$0<\tau\le 1/8$） | 自守形式与广义 Ramanujan 猜想 | 已独立验证可发表定理 |
+| [`9400078`](9400078/) | [PDF](9400078/ARGUS_RESULT_9400078_TECHNICAL_REPORT.pdf) | $\mathrm{GL}_4$ 分歧型尖点自守表示违背温和性的无条件密度上界 $\ll_\varepsilon q^{3-4\tau+\varepsilon}$（固定分歧族及许可素数，报告给出对 $0<\tau\le 1/8$ 一致的常数） | 自守形式与广义 Ramanujan 猜想 | 已独立验证可发表定理 |
 | [`3395`](3395/) | [PDF](3395/ARGUS_RESULT_3395_TECHNICAL_REPORT.pdf) | 单调布尔电路下界中的中心化核误差荷对偶等价性、非中心化相对质量捷径的 $O(M_n+N^2)$ 门反例与局部矩阵粘合阻碍 | 计算复杂性理论与电路下界 | 已独立验证等价性与障碍定理 |
 | [`2813`](2813/) | [PDF](2813/ARGUS_RESULT_2813_TECHNICAL_REPORT.pdf) | 双曲映射环面上的显式紧叶状结构 Euler 类 $(-2,-2,2)$ 障碍 | 低维拓扑与叶状结构 | 已独立验证显式障碍（Kirby 3.15） |
 | [`20001836`](20001836/) | [PDF](20001836/ARGUS_RESULT_20001836_TECHNICAL_REPORT.pdf) | 坍缩圆周商 $S^4$ 中无统一下界的负曲率算子 $\lambda_{\min}=1-2/\varepsilon^2$ | 黎曼几何 | 已独立验证紧致构造 |
@@ -223,7 +225,7 @@
 | [`7000029`](7000029/) | [PDF](7000029/ARGUS_RESULT_7000029_TECHNICAL_REPORT.pdf) | $C^\infty$ 光滑曲面 Loewner 与 Carathéodory 脐点指标猜想反例（指标 $3/2>1$） | 微分几何与叶状结构 | 已独立验证 Lean 4 形式化成果 |
 | [`1900`](1900/) | [PDF](1900/ARGUS_RESULT_1900_TECHNICAL_REPORT.pdf) | Erdős 问题 #43（不相交差集 Sidon 集）两分支的同时反驳 | 加性组合 | 已独立验证 Lean 4.27 形式化成果 |
 | [`2141`](2141/) | [PDF](2141/ARGUS_RESULT_2141_TECHNICAL_REPORT.pdf) | 一般同余筛剩余集不存在对数密度的反例（$\liminf\le 177/200<49/50\le\limsup$，Erdős #486） | 解析与组合数论 | 已独立验证 Lean 4 形式化成果 |
-| [`2215`](2215/) | [PDF](2215/ARGUS_RESULT_2215_TECHNICAL_REPORT.pdf) | 无三角形图直径 4 补边线性节省猜想的反驳（$h_4(G)\ge(1-\eta)n$，Erdős #619） | 极值图论 | 已独立验证 Lean 4 形式化成果 |
+| [`2215`](2215/) | [PDF](2215/ARGUS_RESULT_2215_TECHNICAL_REPORT.pdf) | 无三角形图直径 4 补边线性节省猜想的反驳（任取 $0<\eta<1$，对充分大的 $n$，存在 $G$ 使 $h_4(G)\ge(1-\eta)n$，Erdős #619） | 极值图论 | 已独立验证 Lean 4 形式化成果 |
 | [`20001068`](20001068/) | [PDF](20001068/ARGUS_RESULT_20001068_TECHNICAL_REPORT.pdf) | AIM Conjecture 6.23 字面弱不等式版本的 26 顶点、74 弧有向图反例 | 加权有向图 | 已独立验证反例 |
 | [`20000282`](20000282/) | [PDF](20000282/ARGUS_RESULT_20000282_TECHNICAL_REPORT.pdf) | 约化非等维环 $k[a,b,c,d]/(ab,acd)$ 上 Hilbert–Kunz 重数上半连续性反例 | 交换代数 | 已独立验证反例（AIM 1.5） |
 | [`20001352`](20001352/) | [PDF](20001352/ARGUS_RESULT_20001352_TECHNICAL_REPORT.pdf) | Thompson 群 $F$ 的换位子宽度与对合分解字面范围反例 | 几何群论 | 已独立验证范围修正（AIMPL 3.1） |
@@ -260,12 +262,12 @@
 | [`1900020`](1900020/) | [PDF](1900020/ARGUS_RESULT_1900020_TECHNICAL_REPORT.pdf) | $D=229$ 三次 Jacobi–Perron 轨道截面返回对正定对角二次型的严格收缩障碍 | 数论与动力系统 | 已独立验证单调能量障碍 |
 | [`1921`](1921/) | [PDF](1921/ARGUS_RESULT_1921_TECHNICAL_REPORT.pdf) | Erdős 问题 #87 中有界偏移签名着色文法的一致最大度上界排除 | Ramsey 理论 | 已独立验证构造文法排除 |
 | [`1994`](1994/) | [PDF](1994/ARGUS_RESULT_1994_TECHNICAL_REPORT.pdf) | Erdős–Ulam 平面有理距离问题秩 4 抛物 $\lambda=27$ 分支的二次归约与标量张成障碍 | 离散与算术几何 | 已独立验证代数归约 |
-| [`20000786`](20000786/) | [PDF](20000786/ARGUS_RESULT_20000786_TECHNICAL_REPORT.pdf) | 四次曲线族 $k=3$ 分支上的 Hasse–Witt 矩阵消没与三次标量相消引理 | 算术几何 | 已独立验证算术引理 |
+| [`20000786`](20000786/) | [PDF](20000786/ARGUS_RESULT_20000786_TECHNICAL_REPORT.pdf) | 四次曲线族在 $k=3$ 分支上有 $H_p=0$，完整三次标量在 $H_p=0$ 的轨迹上相消 | 算术几何 | 已独立验证算术引理 |
 | [`20001578`](20001578/) | [PDF](20001578/ARGUS_RESULT_20001578_TECHNICAL_REPORT.pdf) | Thompson 群 $F$ 中 18 元等式候选的右商重数上界（$8<15$）精确排除 | 几何群论 | 已独立验证家族排除 |
-| [`20001904`](20001904/) | [PDF](20001904/ARGUS_RESULT_20001904_TECHNICAL_REPORT.pdf) | 无共轭点流形四次 Hermite 曲率修补的六点正有理权重 Farkas 障碍 | 黎曼几何 | 已独立验证 Farkas 障碍 |
+| [`20001904`](20001904/) | [PDF](20001904/ARGUS_RESULT_20001904_TECHNICAL_REPORT.pdf) | 冻结四次 Hermite 族在 $[-16,16]^5$ 上的 $K\le1$ 曲率判据的六点正权重障碍 | 黎曼几何 | 已独立验证 Farkas 障碍 |
 | [`2248`](2248/) | [PDF](2248/ARGUS_RESULT_2248_TECHNICAL_REPORT.pdf) | 二次素数表示 $n=ap^2+b$（Erdős #676）的 Baier–Zhao 色散尺度屏障 | 解析数论 | 已独立验证解析尺度障碍 |
-| [`2305027`](2305027/) | [PDF](2305027/ARGUS_RESULT_2305027_TECHNICAL_REPORT.pdf) | 平面域 Corona 问题导数耦合修正族的有符号 Cauchy–Green 通量恒等式与 $\ge N/400{,}000$ 下界 | 复分析与调和分析 | 已独立验证解析残差下界 |
-| [`2662`](2662/) | [PDF](2662/ARGUS_RESULT_2662_TECHNICAL_REPORT.pdf) | Kirby 问题 1.3 双变交叉局部 plat 突变族的 Reidemeister-II 坍缩排除 | 纽结理论 | 已独立验证局部突变族排除 |
+| [`2305027`](2305027/) | [PDF](2305027/ARGUS_RESULT_2305027_TECHNICAL_REPORT.pdf) | 平面域 Corona 问题的有符号 Cauchy–Green 通量恒等式，以及由源零点输运得到的导数耦合修正族 $\ge N/400{,}000$ 余项下界 | 复分析与调和分析 | 已独立验证解析残差下界 |
+| [`2662`](2662/) | [PDF](2662/ARGUS_RESULT_2662_TECHNICAL_REPORT.pdf) | Kirby 问题 1.3 的指定局部 plat 族，经两次标记换交叉和一次 Reidemeister-II 移动，两种半转所得突变结均可解结 | 纽结理论 | 已独立验证局部突变族排除 |
 | [`2669`](2669/) | [PDF](2669/ARGUS_RESULT_2669_TECHNICAL_REPORT.pdf) | 广义 Property R 猜想分阶段标架二分量链环的 handle-slide 平凡链环轨道归约 | 低维拓扑 | 已独立验证拓扑轨道归约 |
 | [`2775`](2775/) | [PDF](2775/ARGUS_RESULT_2775_TECHNICAL_REPORT.pdf) | 辫群到直角 Artin 群投影中 $(A_{12},1,A_{12})$ 纤维的完整解分类 $u\alpha(v)=vu$ | 辫群与几何群论 | 已独立验证完整纤维分类 |
 | [`2862`](2862/) | [PDF](2862/ARGUS_RESULT_2862_TECHNICAL_REPORT.pdf) | 单角球面 bar 闭链的共正规化子正交联接归约与 Chern–Simons 体积有理性（Kirby 3.64） | 低维拓扑与代数 $K$-理论 | 已独立验证有理性归约 |

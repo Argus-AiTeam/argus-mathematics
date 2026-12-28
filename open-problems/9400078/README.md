@@ -3,12 +3,16 @@
 ## Unconditional Exceptional-Parameter Density Bounds for Ramified GL_4 Automorphic Representations
 
 **Status:** `independently_verified` (`publishable_theorem`, `novelty_status=verified_new`)<br>
-**Resolved scope:** Unconditional Sarnak-type density bound << q^(3-4*tau+epsilon) (0 < tau <= 1/8) for non-tempered ramified automorphic representations in the GL_4 family<br>
+**Resolved scope:** For the fixed ramified GL_4 family and admissible primes q, the checked bound is N_q(tau) << q^(3-4*tau+epsilon) for fixed tau; the report gives the uniform constant on 0 < tau <= 1/8<br>
 **Field:** automorphic forms and analytic number theory
 
 ## Summary
 
-Toward the Generalized Ramanujan Conjecture for cuspidal automorphic representations on $\mathrm{GL}_4$, we establish an unconditional density theorem for representations in a ramified family $\mathcal{F}(q)$ whose Satake parameters violate temperedness by $t_\pi \ge \tau$. By constructing an augmented positive pretrace test weight that repairs the vanishing of individual identity Whittaker functionals on conjugate ramified types and bounding all seven nonidentity orbital exclusions, we prove that $\#\{\pi \in \mathcal{F}(q) : t_\pi \ge \tau\} \ll_\varepsilon q^{3 - 4\tau + \varepsilon}$ uniformly for $0 < \tau \le 1/8$.
+Toward the Generalized Ramanujan Conjecture for cuspidal automorphic representations on $\mathrm{GL}_4$, we establish an unconditional density theorem for representations in a ramified family $\mathcal{F}(q)$ whose Satake parameters violate temperedness by $t_\pi \ge \tau$. By constructing an augmented positive pretrace test weight that repairs the vanishing of individual identity Whittaker functionals on conjugate ramified types and bounding all seven nonidentity orbital exclusions, we prove that $\#\{\pi \in \mathcal{F}(q) : t_\pi \ge \tau\} \ll_\varepsilon q^{3 - 4\tau + \varepsilon}$ uniformly for $0 < \tau \le 1/8$ with the family data fixed and $q$ admissible. The technical report records the uniform choice of constant in the archived fixed-threshold proof.
+
+## Correction (28 December 2026)
+
+The original report stated a bound uniform in $\tau$, while the independent review fixed $\tau$. The model-assisted recheck adds an argument for a uniform constant over $0<\tau\le1/8$ with the family data fixed and the primes admissible. That argument has yet to receive a separate independent review.
 
 ## Open Boundaries
 
