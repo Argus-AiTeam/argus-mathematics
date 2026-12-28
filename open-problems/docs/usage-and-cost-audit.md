@@ -24,7 +24,7 @@ The 31 shared-pool packages came out of batch audit runs. Their cost cannot be a
 |---|---|---:|---:|---:|
 | [`20001036`](../20001036/) | A 5,454-vertex multi-label counterexample to Seymour-Sullivan Conjecture 6.1 and prototype optimality | 9 | 693.6M | $1,783.00 |
 | [`3395`](../3395/) | Centered Nuclear Duality, Addition-Aware Pinning, and Relative-Mass Obstructions in Monotone Boolean Circuit Lower Bounds | 2 | 515.9M | $1,469.29 |
-| [`1465`](../1465/) | Fu 2026 Theorem 2.8: regularity-premise local-finiteness gap | 1 | 1,730.8M | $1,295.35 |
+| [`1465`](../1465/) | A closed-piece obstruction for the regular parameter locus of Fu 2026 | 1 | 1,730.8M | $1,295.35 |
 | [`20000816`](../20000816/) | Distinct Hilbert-scheme components sharing a complete unlabelled Grobner fan (AIM Problem 15 / 1.35) | 17 | 292.4M | $1,064.44 |
 | [`2248`](../2248/) | Baier-Zhao dispersion scale barriers for quadratic-prime representations n = a p^2 + b (Erdos #676) | 1 | 601.6M | $674.48 |
 | [`20000582`](../20000582/) | Moving-window Engel Hilbert cocycles with Omega(sqrt(k)) homogeneous gauge distortion | 1 | 557.8M | $606.57 |

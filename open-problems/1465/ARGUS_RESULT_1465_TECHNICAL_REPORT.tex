@@ -33,8 +33,7 @@
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{remark}[theorem]{Remark}
 
-\title[Regularity-Premise Obstruction in Fu's Theorem 2.8]
-{A Local-Finiteness Obstruction to the Regularity Premise in Fu's Theorem 2.8}
+\title[Closed-Piece Obstruction for a Regular Locus]{A Closed-Piece Obstruction for the Regular Parameter Locus of Fu 2026}
 
 \author{Argus Open Research Project}
 \address{Argus Open Research Project}
@@ -46,7 +45,7 @@
 \begin{document}
 
 \begin{abstract}
-In a 2026 manuscript investigating trans-exponential o-minimal expansions of the real ordered field, Theorem~2.8 assumes that for every allowed polynomial-exponential system $P$, the regular parameter locus $R\subset G\times[-1,1]^{2n+2}$ admits a triangulation by simplices $\{\Delta_\alpha\}$ that is locally finite in the full ambient parameter space $G\times[-1,1]^{2n+2}$. We prove that for the allowed system $n=1,\ k=u=0,\ P(x,l_1,l_2,\epsilon,\delta)=x^2$, the identity-coordinate slice of $R$ in $[-1,1]$ is $[-1,1]\setminus\{0\}$, which is not closed. Because the union of any locally finite family of closed subsets in a topological space is closed, no locally finite triangulation of $R$ by closed simplices exists in $G\times[-1,1]^{2n+2}$. If the simplices $\Delta_\alpha$ are instead taken to be open simplex interiors, then the closedness step in the subsequent Claim~2.9 fails. The topological and logical core is verified in Lean~4.
+For the allowed system $P(x,l_1,l_2,\epsilon,\delta)=x^2$ in Fu (2026), the identity-coordinate regular-parameter slice is $[-1,1]\setminus\{0\}$. This rules out a cover of the regular locus by closed pieces that is locally finite in the ambient parameter space. Lean~4 checks the slice and the closed-cover obstruction. The source triangulation premise and its use of piece closures are separate.
 \end{abstract}
 
 \maketitle
@@ -72,16 +71,15 @@ Consequently:
 \begin{enumerate}[label=\textup{(\arabic*)}]
   \item $R$ is not closed in $G\times[-1,1]^4$.
   \item There exists no family $\{\Delta_\alpha\}$ of closed simplices with $\bigcup_\alpha\Delta_\alpha = R$ that is locally finite at every point of $G\times[-1,1]^4$.
-  \item If $\{\Delta_\alpha\}$ is instead a locally finite family of open simplices with $\bigcup_\alpha\Delta_\alpha = R$, then individual members $\Delta_\alpha$ are not closed in $G\times[-1,1]^4$, obstructing the closed-membership inference in Claim~2.9.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-Since $0\in\overline{[-1,1]\setminus\{0\}}\setminus R_{\mathrm{id}}$, $R_{\mathrm{id}}$ is not closed in $[-1,1]$, and by continuity of the slice inclusion $\eta\mapsto(\mathrm{id},\eta,0,0,0,0)$, $R$ is not closed in $G\times[-1,1]^4$. In any topological space $X$, if $\{F_\alpha\}$ is a locally finite collection of closed sets, then $\bigcup_\alpha F_\alpha$ is closed in $X$; applying this to $X=G\times[-1,1]^4$ proves~(2), and~(3) is immediate.
+Since $0\in\overline{[-1,1]\setminus\{0\}}\setminus R_{\mathrm{id}}$, $R_{\mathrm{id}}$ is not closed in $[-1,1]$, and by continuity of the slice inclusion $\eta\mapsto(\mathrm{id},\eta,0,0,0,0)$, $R$ is not closed in $G\times[-1,1]^4$. In any topological space $X$, if $\{F_\alpha\}$ is a locally finite collection of closed sets, then $\bigcup_\alpha F_\alpha$ is closed in $X$; applying this to $X=G\times[-1,1]^4$ proves~(2).
 \end{proof}
 
 \begin{remark}[Scope Boundary]
-Theorem~\ref{thm:main} identifies a gap in the stated regularity premise of Theorem~2.8 and its application in Claim~2.9. It does not prove or refute the existence of a trans-exponential o-minimal expansion of $(\mathbb{R},<,+,\cdot,\exp)$.
+Fu’s Theorem~2.8 assumes local finiteness of the triangulation pieces. On the printed page 13 of arXiv:2604.03477v2, Claims~2.9 and 2.10 use membership in $\overline F$. Such a closure can contain a limit point outside $F$. For example, $0\in\overline{(-1,0)}$ for an open piece of the displayed slice. The closed-cover obstruction leaves the source premise and conditional theorem open to this check.
 \end{remark}
 
 
@@ -91,7 +89,7 @@ The mathematical analysis for Result~1465 in the domain of model theory, o-minim
 \begin{enumerate}[label=\textup{(\alph*)}]
   \item \emph{Statement alignment:} Every quantifier, ambient category, normalization convention, and regularity or finiteness hypothesis is fixed against the primary problem source prior to evaluating candidate constructions or obstructions.
   \item \emph{Exactness of algebraic and combinatorial steps:} All finite-dimensional linear-algebraic, polynomial, lattice, or graph-theoretic invariants appearing in the proof above are established in exact rational, integral, or symbolic arithmetic without floating-point approximation.
-  \item \emph{Classification:} Within the program taxonomy, this result is categorized as a \emph{proof premise correction} deciding the scope: closed-simplex local-finiteness premise in Theorem 2.8 of arXiv:2604.03477v2 for P(x)=x\textasciicircum\{\}2.
+  \item \emph{Classification:} Within the program taxonomy, this result is categorized as a \emph{closed-piece obstruction} for the regular locus at $P(x)=x^2$, with Lean verification of the logical core.
 \end{enumerate}
 
 \section{Scope and Open Boundaries}

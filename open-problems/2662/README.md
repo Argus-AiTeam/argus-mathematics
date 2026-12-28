@@ -5,7 +5,11 @@
 **Status:** independently_verified<br>
 **Classification:** `scoped_topological_exclusion`<br>
 **Field:** knot theory<br>
-**Decided scope:** both half-twists on two-change local plat tangles reduce via one RII move to unknotting-number-one closures
+**Decided scope:** In the specified four-braid local plat family, the same two marked crossing changes followed by a Reidemeister-II move unknot the mutant under either implemented half-turn
+
+## Correction (28 December 2026)
+
+The original version claimed that one crossing change unknots the mutant throughout the stated family. A model-assisted recheck identified a member requiring two changes. The corrected report states that the same two marked crossing changes followed by a Reidemeister-II move unknot the mutant under either implemented half-turn.
 
 ## Open boundaries
 
